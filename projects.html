@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected software and design projects by Luca Cunningham.">
+  <title>Projects — Luca Cunningham</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="index.html#top" aria-label="Luca Cunningham, home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Luca Cunningham</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#learn">Learn more</a>
+        <a href="talks.html">Talks</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="index.html#professional">Industry</a>
+        <a href="index.html#beyond">Community</a>
+        <a href="index.html#growth">Growth</a>
+        <a href="index.html#next">Next steps</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+      <div class="page-heading">
+        <div><span class="eyebrow">Selected work</span><h1>Projects</h1></div>
+        <p>A few projects I’ve worked on. Dates and images are placeholders to update.</p>
+      </div>
+
+      <div class="timeline" aria-label="Project timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Quote Guesser project">01</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Date to add · Java / Processing</p>
+              <h2>Quote Guesser</h2>
+              <p>A GUI-driven study aid for text exams, with the option for users to add their own content.</p>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Hardware Inspector project">02</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Date to add · Team project</p>
+              <h2>Hardware Inspector</h2>
+              <p>A Linux terminal tool for exploring memory and PCI/USB devices, with HTML and SVG visualisations and parallel-processing analysis.</p>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for DCG design project">03</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Date to add · Product design</p>
+              <h2>DCG Soap Dispenser Investigation</h2>
+              <p>Researched existing products and developed a concept redesign, supported by SolidWorks models and engineering sketches.</p>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Whopathon project">04</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Date to add · 2-hour hackathon</p>
+              <h2>Whopathon Quiz Game</h2>
+              <p>Built and deployed a monetisable quiz app where correct answers unlocked power-ups for a minigame.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <a class="back-link" href="index.html">← Back to portfolio</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-row"><span>© 2026 Luca Cunningham</span><a href="#main">Back to top ↑</a></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll smoothly to top">↑</button>
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const backToTop = document.getElementById("back-to-top");
+
+    themeButton.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+    });
+
+    function updateBackToTop() {
+      const pageIsLong = document.documentElement.scrollHeight > window.innerHeight * 1.5;
+      backToTop.classList.toggle("visible", pageIsLong && window.scrollY > 240);
+    }
+
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    window.addEventListener("load", updateBackToTop);
+    updateBackToTop();
+  </script>
+</body>
+</html>

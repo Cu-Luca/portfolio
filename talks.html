@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes and reflections from Careers Lab talks by Luca Cunningham.">
+  <title>Talks — Luca Cunningham</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="index.html#top" aria-label="Luca Cunningham, home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Luca Cunningham</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#learn">Learn more</a>
+        <a href="talks.html" aria-current="page">Talks</a>
+        <a href="projects.html">Projects</a>
+        <a href="index.html#professional">Industry</a>
+        <a href="index.html#beyond">Community</a>
+        <a href="index.html#growth">Growth</a>
+        <a href="index.html#next">Next steps</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+      <div class="page-heading">
+        <div><span class="eyebrow">03 · What I learned from others</span><h1>Talk notes</h1></div>
+        <p>Notes from four Careers Lab talks, with a little room to add my own thoughts and photos.</p>
+      </div>
+
+      <div class="timeline" aria-label="Careers Lab talks">
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Eoin O'Brien talk">01</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Eoin O’Brien · <time datetime="2026-11-18">18 November 2026</time></p>
+              <h2>When a startup has to change direction</h2>
+              <p>Eoin spoke about building TracWorx and Stokka. One example that stuck with me was how TracWorx adapted its tracking hardware for film and TV sets when COVID changed demand from hospitals. He also talked about finding problems by speaking with people first.</p>
+              <p class="reflection"><strong>My reflection:</strong> Add what surprised you and how it might affect your own plans.</p>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Óran Fleming and Ciaran Lynch talk">02</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Óran Fleming &amp; Ciaran Lynch · <time datetime="2026-11-18">18 November 2026</time></p>
+              <h2>Don’t rule out smaller companies</h2>
+              <p>Óran and Ciaran suggested considering startups as well as large companies when looking for residencies. They said smaller teams can give students more responsibility. They also recommended volunteering and being thoughtful about how you work with people.</p>
+              <p class="reflection"><strong>My reflection:</strong> Add what you learned about the kinds of teams you’d like to join.</p>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Birgit Penzenstadler talk">03</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Birgit Penzenstadler · <time datetime="2026-11-18">18 November 2026</time></p>
+              <h2>Keep learning skills that can change</h2>
+              <p>Birgit encouraged us to try new things and learn practical skills. My notes mention prompt engineering and how requirements work is changing.</p>
+              <p class="reflection"><strong>My reflection:</strong> Add one skill or idea from the talk you want to explore.</p>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-image" role="img" aria-label="Image placeholder for Dr George Dierberger talk">04</div>
+            <div class="timeline-body">
+              <p class="timeline-meta">Dr George Dierberger · <time datetime="2026-11-18">18 November 2026</time></p>
+              <h2>Thinking about risk and technology</h2>
+              <p>George spoke about workplace tracking and taking risks. He described a feasible idea as “real, winnable and worthwhile” and gave Post-it notes as an example of a product that failed market tests before succeeding.</p>
+              <p class="reflection"><strong>My reflection:</strong> Add a point that challenged or changed your thinking.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <a class="back-link" href="index.html">← Back to portfolio</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-row"><span>© 2026 Luca Cunningham</span><a href="#main">Back to top ↑</a></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll smoothly to top">↑</button>
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const backToTop = document.getElementById("back-to-top");
+
+    themeButton.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+    });
+
+    function updateBackToTop() {
+      const pageIsLong = document.documentElement.scrollHeight > window.innerHeight * 1.5;
+      backToTop.classList.toggle("visible", pageIsLong && window.scrollY > 240);
+    }
+
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    window.addEventListener("load", updateBackToTop);
+    updateBackToTop();
+  </script>
+</body>
+</html>

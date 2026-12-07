@@ -1,1 +1,663 @@
-<h1>Hello World</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Luca Cunningham — Immersive Software Engineering student at the University of Limerick.">
+  <title>Luca Cunningham — Software Engineering Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ed;
+      --surface: #fffefa;
+      --ink: #202820;
+      --muted: #647064;
+      --line: #dce1d7;
+      --green: #355d43;
+      --green-dark: #244333;
+      --green-pale: #e8eee5;
+      --ochre: #a77743;
+      --placeholder-a: #e2eadf;
+      --placeholder-b: #e8dfd0;
+      --placeholder-c: #dce7e7;
+      --shadow: 0 18px 50px rgba(37, 55, 39, .09);
+      --header: rgba(245, 244, 237, .9);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #171d19;
+      --surface: #202923;
+      --ink: #edf1e9;
+      --muted: #aab6a9;
+      --line: #354339;
+      --green: #a8c6a7;
+      --green-dark: #d2e3ce;
+      --green-pale: #29382e;
+      --ochre: #d4ae7c;
+      --placeholder-a: #2b382d;
+      --placeholder-b: #3a3328;
+      --placeholder-c: #29383a;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .2);
+      --header: rgba(23, 29, 25, .9);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", "Helvetica Neue", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--ochre);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      z-index: 20;
+      padding: .6rem 1rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .skip-link:focus { top: 1rem; }
+    .shell { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: var(--header);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--paper);
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+    }
+    nav { display: flex; align-items: center; gap: 1.2rem; }
+    nav a {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .5rem .75rem;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(4rem, 9vw, 8rem) 0 clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 86% 28%, color-mix(in srgb, var(--green) 15%, transparent), transparent 34%),
+        radial-gradient(ellipse at 8% 100%, color-mix(in srgb, var(--ochre) 10%, transparent), transparent 35%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      align-items: center;
+      gap: clamp(2rem, 8vw, 7rem);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 22px;
+      height: 1px;
+      background: var(--ochre);
+      content: "";
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 760px;
+      margin: 1.1rem 0 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.02;
+    }
+    h1 span { color: var(--green); }
+    .hero-copy {
+      max-width: 620px;
+      margin-bottom: 1.7rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border: 1px solid var(--green);
+      border-radius: 5px;
+      padding: .65rem 1rem;
+      background: var(--green);
+      color: var(--paper);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { background: transparent; color: var(--green); }
+    .portrait-placeholder {
+      display: grid;
+      width: min(100%, 230px);
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      justify-self: center;
+      border: 1px solid color-mix(in srgb, var(--green) 30%, var(--line));
+      border-radius: 48% 48% 5px 5px;
+      background: var(--green-pale);
+      color: var(--green);
+      box-shadow: var(--shadow);
+      font-family: Georgia, serif;
+      font-size: 4rem;
+    }
+    .portrait-caption {
+      margin: .8rem 0 0;
+      color: var(--muted);
+      font-size: .76rem;
+      text-align: center;
+    }
+    .quick-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 2rem;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .35rem .7rem;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    section { padding: clamp(4rem, 7vw, 6.5rem) 0; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr minmax(220px, 430px);
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 2.4rem;
+    }
+    .section-heading h2 {
+      margin: .6rem 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 3.45rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+    .section-heading p { margin-bottom: .15rem; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.2rem; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: clamp(1.3rem, 3vw, 2rem);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .panel h3, .value-card h3, .milestone h3 {
+      margin-bottom: .5rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    .panel p { margin-bottom: .8rem; color: var(--muted); }
+    .panel p:last-child { margin-bottom: 0; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
+    .skill-list .tag { border-color: transparent; background: var(--green-pale); color: var(--green); }
+
+    .values { background: color-mix(in srgb, var(--green-pale) 45%, var(--paper)); }
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .value-card {
+      min-height: 180px;
+      border-top: 2px solid var(--green);
+      padding: 1.25rem 1.1rem;
+      background: var(--surface);
+    }
+    .value-number { color: var(--ochre); font-size: .8rem; font-weight: 800; letter-spacing: .1em; }
+    .value-card h3 { margin: .8rem 0 .45rem; }
+    .value-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .timeline-section { overflow: hidden; }
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 2.6rem;
+    }
+    .timeline::before {
+      position: absolute;
+      top: .8rem;
+      bottom: .8rem;
+      left: 50%;
+      width: 1px;
+      background: var(--line);
+      content: "";
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+      align-items: start;
+      gap: 1.1rem;
+    }
+    .timeline-item:nth-child(even) .timeline-card { grid-column: 3; }
+    .timeline-item:nth-child(odd) .timeline-card { grid-column: 1; }
+    .timeline-dot {
+      z-index: 1;
+      grid-column: 2;
+      grid-row: 1;
+      width: 13px;
+      height: 13px;
+      margin: 1.45rem auto 0;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+    .timeline-card {
+      display: grid;
+      grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .timeline-image {
+      display: grid;
+      min-height: 172px;
+      place-items: center;
+      background: var(--placeholder-a);
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: 2rem;
+    }
+    .timeline-item:nth-child(3n + 2) .timeline-image {
+      background: var(--placeholder-b);
+    }
+    .timeline-item:nth-child(3n) .timeline-image { background: var(--placeholder-c); }
+    .timeline-body { padding: 1.2rem 1.25rem; }
+    .timeline-meta {
+      margin-bottom: .45rem;
+      color: var(--ochre);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .timeline-body h3 {
+      margin: 0 0 .5rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .timeline-body p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .timeline-body p + .timeline-note {
+      margin-top: .9rem;
+      border-top: 1px solid var(--line);
+      padding-top: .7rem;
+      font-size: .84rem;
+    }
+    .timeline-note { margin: 1.1rem 0 0; color: var(--muted); font-size: .83rem; }
+
+    .engagement { background: var(--green-dark); color: var(--paper); }
+    [data-theme="dark"] .engagement { background: #283a2e; }
+    .engagement .eyebrow, .engagement .section-heading p { color: #d3decf; }
+    .engagement .section-heading h2 { color: var(--paper); }
+    .engagement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .engagement-card {
+      min-height: 195px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 6px;
+      padding: 1.4rem;
+      background: rgba(255,255,255,.06);
+    }
+    .engagement-card h3 {
+      margin: 0 0 .6rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+    .engagement-card p { margin: 0; color: #d3decf; font-size: .93rem; }
+
+    .development-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .milestone { position: relative; padding-left: 1.2rem; border-left: 2px solid var(--green); }
+    .milestone .timeline-meta { margin-bottom: .3rem; }
+    .milestone h3 { margin-bottom: .35rem; }
+    .milestone p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .goals { background: color-mix(in srgb, var(--green-pale) 45%, var(--paper)); }
+    .goal-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: goals; }
+    .goal {
+      min-height: 170px;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      counter-increment: goals;
+    }
+    .goal::before {
+      display: block;
+      margin-bottom: .8rem;
+      color: var(--ochre);
+      content: "0" counter(goals);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .goal h3 { margin: 0 0 .45rem; font-size: 1rem; }
+    .goal p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .resources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .resources h3 { margin-bottom: .4rem; font-family: Georgia, serif; }
+    .resources p { margin: 0; color: var(--muted); }
+
+    .contact { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .contact h2 { margin: 0 0 .3rem; font-family: Georgia, serif; font-size: 2rem; font-weight: 500; }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; }
+    .contact-links a { color: var(--green); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    footer { padding: 1.2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 1rem; }
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 8;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--green);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-row { flex-wrap: wrap; padding-block: .7rem; }
+      nav { order: 3; width: 100%; overflow-x: auto; padding: .1rem 0 .35rem; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 190px; }
+      .timeline-card { grid-template-columns: 120px minmax(0, 1fr); }
+      .timeline-image { min-height: 150px; }
+    }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 2rem, 1120px); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .portrait-wrap { grid-row: 1; justify-self: start; }
+      .portrait-placeholder { width: 112px; aspect-ratio: 1; border-radius: 50%; font-size: 2.4rem; }
+      .portrait-caption { text-align: left; }
+      .section-heading { grid-template-columns: 1fr; gap: .8rem; }
+      .about-grid, .development-grid { grid-template-columns: 1fr; }
+      .value-grid, .engagement-grid, .goal-list { grid-template-columns: 1fr; }
+      .value-card, .goal, .engagement-card { min-height: auto; }
+      .timeline { gap: 1rem; margin-left: .35rem; }
+      .timeline::before { left: 6px; }
+      .timeline-item { grid-template-columns: 14px minmax(0, 1fr); gap: .75rem; }
+      .timeline-item:nth-child(n) .timeline-card { grid-column: 2; }
+      .timeline-dot { grid-column: 1; grid-row: 1; margin: 1.4rem 0 0; }
+      .timeline-card { grid-template-columns: 1fr; }
+      .timeline-image { min-height: 112px; }
+      .contact-row, .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="#top" aria-label="Luca Cunningham, home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Luca Cunningham</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#learn">Learn more</a>
+        <a href="talks.html">Talks</a>
+        <a href="projects.html">Projects</a>
+        <a href="#professional">Industry</a>
+        <a href="#beyond">Community</a>
+        <a href="#growth">Growth</a>
+        <a href="#next">Next steps</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">University of Limerick · Immersive Software Engineering</span>
+          <h1 id="hero-title">Luca Cunningham</h1>
+          <p class="hero-copy">I’m a first-year software engineering student. I’ve been coding for six years and have worked on web apps, Linux tools, and team projects.</p>
+          <div class="hero-actions">
+            <a class="button" href="projects.html">View projects <span aria-hidden="true">&nbsp;→</span></a>
+            <a class="button secondary" href="mailto:lucacunningham@protonmail.com">Email me</a>
+          </div>
+          <div class="quick-facts" aria-label="Quick facts">
+            <span class="tag">Loughrea, Galway</span>
+            <span class="tag">Java · Python · Processing</span>
+            <span class="tag">University of Limerick</span>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-placeholder" role="img" aria-label="Placeholder for professional photograph">LC</div>
+          <p class="portrait-caption">Replace with a professional photo</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><span class="eyebrow">01 · About me</span><h2 id="about-title">About me</h2></div>
+          <p>A short introduction to what I’m studying, what I’ve worked on, and where I’d like to go next.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>What I’m studying</h3>
+            <p>I’m studying Immersive Software Engineering at UL. I’ve been programming for around six years and enjoy working on practical projects, from apps to Linux tools.</p>
+            <p>Retail work has also given me experience helping customers, working with a team, and training new staff.</p>
+          </article>
+          <article class="panel">
+            <h3>Skills and tools</h3>
+            <p>Languages and tools I’ve used in projects and coursework:</p>
+            <div class="skill-list" aria-label="Technical skills">
+              <span class="tag">Java</span><span class="tag">Python</span><span class="tag">Processing</span>
+              <span class="tag">Git &amp; GitHub</span><span class="tag">Linux</span><span class="tag">AWS</span>
+              <span class="tag">SolidWorks CAD</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="values" id="learn" aria-labelledby="learn-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><span class="eyebrow">02 · Learn more</span><h2 id="learn-title">A few things I value</h2></div>
+          <p>These are important to me in group projects and at work.</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card"><span class="value-number">01</span><h3>Curiosity</h3><p>I like figuring out how things work and trying new tools.</p></article>
+          <article class="value-card"><span class="value-number">02</span><h3>Reliability</h3><p>I try to finish what I take on and let people know how things are going.</p></article>
+          <article class="value-card"><span class="value-number">03</span><h3>Teamwork</h3><p>I listen to other ideas and share what I know.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engagement" id="professional" aria-labelledby="professional-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><span class="eyebrow">04 · Professional &amp; industry</span><h2 id="professional-title">Career Connect</h2></div>
+          <p>Add what you expected, what you learned, and any useful conversations you had.</p>
+        </div>
+        <div class="engagement-grid">
+          <article class="engagement-card"><h3>Before the event</h3><p>What were you hoping to find out?</p></article>
+          <article class="engagement-card"><h3>What I learned</h3><p>What did you learn about employers and residencies?</p></article>
+          <article class="engagement-card"><h3>What’s next</h3><p>Add one conversation that stood out and what you’ll do next.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond" aria-labelledby="community-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><span class="eyebrow">05 · Beyond the classroom</span><h2 id="community-title">Outside class</h2></div>
+          <p>Add what you did, who it helped, and what you learned from it.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel"><h3>Jiu-Jitsu</h3><p>I’m a brown belt and have helped newer students. Add an example of what you did and how it went.</p></article>
+          <article class="panel"><h3>Gaisce Bronze Award</h3><p>Add the activity you completed and a skill you gained from it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="growth" aria-labelledby="growth-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><span class="eyebrow">06 · How I developed this year</span><h2 id="growth-title">What I’ve worked on this year</h2></div>
+          <p>Add what you learned from each activity and how you’ll use it.</p>
+        </div>
+        <div class="development-grid">
+          <article class="panel milestone"><p class="timeline-meta">Projects</p><h3>Learning technical skills</h3><p>Worked with Java, Processing, Linux tools, product design, and a team hardware project.</p></article>
+          <article class="panel milestone"><p class="timeline-meta">Work</p><h3>Working with people</h3><p>Sales assistant roles at Beatty’s Topline/Toymaster, Grace’s Eurospar, and Petstop gave me practice with customers, teamwork, and training new staff.</p></article>
+          <article class="panel milestone"><p class="timeline-meta">Evidence to add</p><h3>Library Skills Programme</h3><p>Add completion evidence and one useful research skill you gained.</p></article>
+          <article class="panel milestone"><p class="timeline-meta">Evidence to add</p><h3>Assignment Toolkit</h3><p>Add completion evidence and how you’ll apply the learning to future coursework.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="goals" id="next" aria-labelledby="next-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><span class="eyebrow">07 · Where I’m going next</span><h2 id="next-title">What I want to do next</h2></div>
+          <p>Set three to five goals for the next year. Add an action and target date for each one.</p>
+        </div>
+        <div class="goal-list">
+          <article class="goal"><h3>Learn something new</h3><p>Choose a skill, decide how to practise it, and set a date.</p></article>
+          <article class="goal"><h3>Look for a residency</h3><p>Research different teams and plan when to contact or apply to them.</p></article>
+          <article class="goal"><h3>Finish this portfolio</h3><p>Add project images, reflections, and course completion evidence.</p></article>
+        </div>
+        <div class="resources">
+          <h3>Resources</h3>
+          <p>Add 5–10 books, podcasts, websites, or courses that could help with these goals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-row">
+        <div><span class="eyebrow">Contact</span><h2 id="contact-title">Get in touch</h2><p>Email or find me on LinkedIn and GitHub.</p></div>
+        <div class="contact-links">
+          <a href="mailto:lucacunningham@protonmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/luca-cunningham/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(opens in a new tab)</span></a>
+          <a href="https://github.com/Cu-Luca" target="_blank" rel="noopener noreferrer">GitHub <span class="visually-hidden">(opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row"><span>© <span id="year">2026</span> Luca Cunningham</span><a href="#top">Back to the beginning ↑</a></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll smoothly to top">↑</button>
+  <style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const backToTop = document.getElementById("back-to-top");
+
+    themeButton.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+    });
+
+    function updateBackToTop() {
+      const pageIsLong = document.documentElement.scrollHeight > window.innerHeight * 1.5;
+      backToTop.classList.toggle("visible", pageIsLong && window.scrollY > 240);
+    }
+
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    window.addEventListener("load", updateBackToTop);
+    updateBackToTop();
+  </script>
+</body>
+</html>
