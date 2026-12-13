@@ -379,6 +379,19 @@
       font-weight: 500;
     }
     .engagement-card p { margin: 0; color: #d3decf; font-size: .93rem; }
+    .engagement-story {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      margin-top: 1.2rem;
+    }
+    .engagement-story img {
+      width: 100%;
+      height: 220px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 6px;
+      object-fit: cover;
+    }
 
     .development-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .milestone { position: relative; padding-left: 1.2rem; border-left: 2px solid var(--green); }
@@ -458,6 +471,8 @@
       .about-grid, .development-grid { grid-template-columns: 1fr; }
       .value-grid, .engagement-grid, .goal-list { grid-template-columns: 1fr; }
       .value-card, .goal, .engagement-card { min-height: auto; }
+      .engagement-story { grid-template-columns: 1fr; }
+      .engagement-story img { height: 190px; }
       .timeline { gap: 1rem; margin-left: .35rem; }
       .timeline::before { left: 6px; }
       .timeline-item { grid-template-columns: 14px minmax(0, 1fr); gap: .75rem; }
@@ -522,7 +537,7 @@
     <section id="about" aria-labelledby="about-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">01 · About me</span><h2 id="about-title">About me</h2></div>
+          <div><span class="eyebrow">About me</span><h2 id="about-title">About me</h2></div>
           <p>A short introduction to what I’m studying, what I’ve worked on, and where I’d like to go next.</p>
         </div>
         <div class="about-grid">
@@ -547,12 +562,12 @@
     <section class="values" id="learn" aria-labelledby="learn-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">02 · Learn more</span><h2 id="learn-title">A few things I value</h2></div>
+          <div><span class="eyebrow">Learn more</span><h2 id="learn-title">A few things I value</h2></div>
           <p>These are important to me in group projects and at work.</p>
         </div>
         <div class="value-grid">
           <article class="value-card"><span class="value-number">01</span><h3>Curiosity</h3><p>I like figuring out how things work and trying new tools.</p></article>
-          <article class="value-card"><span class="value-number">02</span><h3>Reliability</h3><p>I try to finish what I take on and let people know how things are going.</p></article>
+          <article class="value-card"><span class="value-number">02</span><h3>Kindness</h3><p>I believe that kindness is the most important thing when working with others.</p></article>
           <article class="value-card"><span class="value-number">03</span><h3>Teamwork</h3><p>I listen to other ideas and share what I know.</p></article>
         </div>
       </div>
@@ -561,13 +576,27 @@
     <section class="engagement" id="professional" aria-labelledby="professional-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">04 · Professional &amp; industry</span><h2 id="professional-title">Career Connect</h2></div>
-          <p>Add what you expected, what you learned, and any useful conversations you had.</p>
+          <div><span class="eyebrow">Professional &amp; industry</span><h2 id="professional-title">Career Connect</h2></div>
+          <p>The Tines hackathon gave me the clearest picture of what working in a software team can involve.</p>
         </div>
         <div class="engagement-grid">
-          <article class="engagement-card"><h3>Before the event</h3><p>What were you hoping to find out?</p></article>
-          <article class="engagement-card"><h3>What I learned</h3><p>What did you learn about employers and residencies?</p></article>
-          <article class="engagement-card"><h3>What’s next</h3><p>Add one conversation that stood out and what you’ll do next.</p></article>
+          <article class="engagement-card">
+            <h3>Before the hackathon</h3>
+            <p>I wanted to see how professional engineers work with AI tools and how a team turns a vague idea into something usable under time pressure. Speaking with Conor Callanan and Eoghan O’Mahony, two former ISE students now at Tines, made their own careers feel easier to picture.</p>
+          </article>
+          <article class="engagement-card">
+            <h3>Building Gathr.</h3>
+            <p>Our six-person team built Gathr., a tool to help society organisers bring payments, attendance, and budget information into one place. I worked across the stack, but focused on the frontend and user experience. Planning on the whiteboard helped us agree on the problem before dividing up the work.</p>
+          </article>
+          <article class="engagement-card">
+            <h3>What I took from it</h3>
+            <p>The event showed me how important quick communication and clear ownership are during delivery. I learned that I can contribute beyond one area of a project, and I would like to keep using AI carefully as a tool rather than a replacement for understanding the code.</p>
+          </article>
+        </div>
+        <div class="engagement-story" aria-label="Photos from the Tines talk and hackathon">
+          <img src="Photos/TinesTalk.jpg" alt="Conor Callanan and Eoghan O’Mahony speaking at Tines">
+          <img src="Photos/tinesvideocall.png" alt="ISE students taking part in the Tines hackathon">
+          <img src="Photos/tinesgroupwhiteboard.jpeg" alt="The Gathr. team planning around a whiteboard">
         </div>
       </div>
     </section>
@@ -575,7 +604,7 @@
     <section id="beyond" aria-labelledby="community-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">05 · Beyond the classroom</span><h2 id="community-title">Outside class</h2></div>
+          <div><span class="eyebrow">Beyond the classroom</span><h2 id="community-title">Outside class</h2></div>
           <p>Add what you did, who it helped, and what you learned from it.</p>
         </div>
         <div class="about-grid">
@@ -588,14 +617,12 @@
     <section id="growth" aria-labelledby="growth-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">06 · How I developed this year</span><h2 id="growth-title">What I’ve worked on this year</h2></div>
+          <div><span class="eyebrow">How I developed this year</span><h2 id="growth-title">What I’ve worked on this year</h2></div>
           <p>Add what you learned from each activity and how you’ll use it.</p>
         </div>
         <div class="development-grid">
-          <article class="panel milestone"><p class="timeline-meta">Projects</p><h3>Learning technical skills</h3><p>Worked with Java, Processing, Linux tools, product design, and a team hardware project.</p></article>
+          <article class="panel milestone"><p class="timeline-meta">Projects</p><h3>Learning technical skills</h3><p>Worked with Java, Processing, Python, Linux tools, product design, and a team hardware project.</p></article>
           <article class="panel milestone"><p class="timeline-meta">Work</p><h3>Working with people</h3><p>Sales assistant roles at Beatty’s Topline/Toymaster, Grace’s Eurospar, and Petstop gave me practice with customers, teamwork, and training new staff.</p></article>
-          <article class="panel milestone"><p class="timeline-meta">Evidence to add</p><h3>Library Skills Programme</h3><p>Add completion evidence and one useful research skill you gained.</p></article>
-          <article class="panel milestone"><p class="timeline-meta">Evidence to add</p><h3>Assignment Toolkit</h3><p>Add completion evidence and how you’ll apply the learning to future coursework.</p></article>
         </div>
       </div>
     </section>
@@ -603,17 +630,31 @@
     <section class="goals" id="next" aria-labelledby="next-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">07 · Where I’m going next</span><h2 id="next-title">What I want to do next</h2></div>
-          <p>Set three to five goals for the next year. Add an action and target date for each one.</p>
+          <div><span class="eyebrow">Where I’m going next</span><h2 id="next-title">What I want to do next</h2></div>
+          <p>My main goal is to build more project experience and show employers that I can use a wider variety of tools and solve problems independently.</p>
         </div>
         <div class="goal-list">
-          <article class="goal"><h3>Learn something new</h3><p>Choose a skill, decide how to practise it, and set a date.</p></article>
-          <article class="goal"><h3>Look for a residency</h3><p>Research different teams and plan when to contact or apply to them.</p></article>
-          <article class="goal"><h3>Finish this portfolio</h3><p>Add project images, reflections, and course completion evidence.</p></article>
+          <article class="goal">
+            <h3>Make a game prototype in Unity</h3>
+            <p>Choose a small game, spend 2-4 hours each week building it, and learn C# basics. This will show employers that I can apply a different range of skills. Target: 10 June.</p>
+          </article>
+          <article class="goal">
+            <h3>Get certified in Go through W3Schools</h3>
+            <p>Dedicate 1–2 hours each week to learning Go, then finish a W3Schools certificate. Target: 30 June.</p>
+          </article>
+          <article class="goal">
+            <h3>Create a machine-learning project</h3>
+            <p>Learn about machine learning for 1–2 hours each week, spend some time on a project, and apply what I learn each week. Target: 31 December 2027.</p>
+          </article>
         </div>
         <div class="resources">
           <h3>Resources</h3>
-          <p>Add 5–10 books, podcasts, websites, or courses that could help with these goals.</p>
+          <p><strong>Atomic Habits</strong> by James Clear — a self-help book that will help me build consistent study habits.</p>
+          <p><strong>Startup Communities</strong> by Brad Feld — insights into how entrepreneurship can develop through strong local communities.</p>
+          <p><strong>Delivering Happiness</strong> by Tony Hsieh — lessons on purpose, culture, and happiness in business.</p>
+          <p><strong>Give and Take: A Revolutionary Approach to Success</strong> by Adam Grant — ideas about how helping others and working with others can support success.</p>
+          <p><strong>Fermat’s Last Theorem</strong> by Simon Singh — a history of mathematics that explores curiosity and persistence in problem solving.</p>
+          <p><strong>W3Schools</strong> — a programming resource I will use to learn Go.</p>
         </div>
       </div>
     </section>

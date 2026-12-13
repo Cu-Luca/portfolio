@@ -249,6 +249,10 @@ h1 {
   font-weight: 600;
   line-height: 1.25;
 }
+.timeline-body h2 a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .timeline-body p { margin: 0; color: var(--muted); font-size: .94rem; }
 .timeline-body p + p { margin-top: .9rem; }
 .timeline-body p + .reflection {
