@@ -134,8 +134,11 @@
       padding: clamp(4rem, 9vw, 8rem) 0 clamp(4rem, 8vw, 7rem);
       border-bottom: 1px solid var(--line);
       background:
-        linear-gradient(90deg, color-mix(in srgb, var(--paper) 94%, transparent), color-mix(in srgb, var(--paper) 78%, transparent)),
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent), color-mix(in srgb, var(--paper) 78%, transparent)),
         url("Photos/MainBG.jpg") center 52% / cover no-repeat;
+      background-position: left top, center 52%;
+      background-size: 100% 100%, cover;
+      background-repeat: no-repeat, no-repeat;
     }
     .hero-grid {
       display: grid;
@@ -143,6 +146,14 @@
       align-items: center;
       gap: clamp(2rem, 8vw, 7rem);
     }
+    .hero .eyebrow {
+      color: var(--ink);
+      font-weight: 850;
+      text-shadow: 0 1px 4px color-mix(in srgb, var(--paper) 85%, transparent);
+    }
+    .hero h1 { color: var(--ink); font-weight: 600; text-shadow: 0 1px 4px color-mix(in srgb, var(--paper) 85%, transparent); }
+    .hero .hero-copy { color: var(--ink); font-weight: 600; text-shadow: 0 1px 4px color-mix(in srgb, var(--paper) 85%, transparent); }
+    .hero .quick-facts .tag { color: var(--ink); font-weight: 650; text-shadow: 0 1px 4px color-mix(in srgb, var(--paper) 85%, transparent); }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -377,7 +388,7 @@
     .engagement { background: var(--green-dark); color: var(--paper); }
     [data-theme="dark"] .engagement { background: #283a2e; }
     .engagement .eyebrow, .engagement .section-heading p { color: #d3decf; }
-    .engagement .section-heading h2 { color: var(--paper); }
+    .engagement .section-heading h2, .engagement-card h3 { color: #f5f4ed; }
     .engagement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .engagement-card {
       min-height: 195px;
@@ -491,8 +502,11 @@
       border-radius: 8px;
       padding: 0;
       background:
-        linear-gradient(color-mix(in srgb, var(--surface) 84%, transparent), color-mix(in srgb, var(--surface) 84%, transparent)),
+        linear-gradient(color-mix(in srgb, var(--surface) 70%, transparent), color-mix(in srgb, var(--surface) 84%, transparent)),
         url("Photos/AboutMeBG.jpg") center / cover no-repeat;
+      background-position: left top, center 25%;
+      background-size: 100% 100%, cover;
+      background-repeat: no-repeat, no-repeat;
       box-shadow: 0 28px 90px rgba(12, 20, 14, .42);
       line-height: 1.5;
       transform: translate(-50%, -50%);
@@ -525,9 +539,10 @@
     }
     .about-modal-grid {
       display: grid;
-      grid-template-columns: 230px repeat(2, minmax(0, 1fr));
-      gap: clamp(1.25rem, 3vw, 2.25rem);
-      padding: 1rem 1.25rem;
+      grid-template-columns: 210px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      padding: 1.5rem;
     }
     .about-profile {
       align-self: start;
@@ -542,8 +557,10 @@
     }
     .about-profile h2 {
       margin: .75rem 0 .15rem;
+      color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.2rem;
+      text-shadow: 0 1px 4px color-mix(in srgb, var(--surface) 85%, transparent);
       white-space: nowrap;
     }
     .about-profile-links {
@@ -554,14 +571,28 @@
       margin-top: .55rem;
     }
     .about-profile-links a { color: var(--green); font-size: .85rem; font-weight: 700; }
-    .about-modal-column h3 {
-      margin: 0 0 .55rem;
+    .about-modal-content h3 {
+      margin: 0 0 .75rem;
+      color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.25rem;
+      font-size: 1.5rem;
+      text-shadow: 0 1px 4px color-mix(in srgb, var(--surface) 85%, transparent);
     }
-    .about-modal-column p { margin: 0; color: var(--muted); }
-    .about-modal-column p + p { margin-top: .9rem; }
-    .about-modal-skills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .about-modal-content p {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 500;
+      text-shadow: 0 1px 4px color-mix(in srgb, var(--surface) 85%, transparent);
+    }
+    .about-modal-content p + p { margin-top: .75rem; }
+    .about-modal-content section { padding: 0; }
+    .about-modal-skills-section {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .about-modal-skills-section h3 { font-size: 1.15rem; }
+    .about-modal-skills { display: flex; flex-wrap: wrap; gap: .45rem; }
 
     @media (max-width: 900px) {
       .nav-row { flex-wrap: wrap; padding-block: .7rem; }
@@ -569,7 +600,7 @@
       .hero-grid { grid-template-columns: minmax(0, 1fr) 190px; }
       .timeline-card { grid-template-columns: 120px minmax(0, 1fr); }
       .timeline-image { min-height: 150px; }
-      .about-modal-grid { grid-template-columns: 190px repeat(2, minmax(0, 1fr)); }
+      .about-modal-grid { grid-template-columns: 180px minmax(0, 1fr); gap: 1.5rem; }
     }
     @media (max-width: 650px) {
       .shell { width: min(100% - 2rem, 1120px); }
@@ -586,6 +617,7 @@
       .about-modal { width: calc(100% - 1.25rem); max-height: calc(100vh - 1rem); }
       .about-modal-grid { grid-template-columns: 1fr; }
       .about-profile { max-width: 180px; margin-inline: auto; }
+      .about-modal-content { max-width: 36rem; margin-inline: auto; }
       .timeline { gap: 1rem; margin-left: .35rem; }
       .timeline::before { left: 6px; }
       .timeline-item { grid-template-columns: 14px minmax(0, 1fr); gap: .75rem; }
@@ -667,7 +699,7 @@
     <section class="engagement" id="professional" aria-labelledby="professional-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">Professional &amp; industry</span><h2 id="professional-title">Career Connect</h2></div>
+          <div><span class="eyebrow">Professional &amp; industry</span><h2 id="professional-title">Tines Hackathon</h2></div>
           <p>The Tines hackathon gave me the clearest picture of what working in a software team can involve.</p>
         </div>
         <div class="engagement-grid">
@@ -777,24 +809,26 @@
           <a href="https://github.com/Cu-Luca" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </aside>
-      <article class="about-modal-column">
-        <h3>What I’m studying</h3>
-        <p>I’m studying Immersive Software Engineering at the University of Limerick. I’ve been programming for around six years and enjoy working on practical projects, from apps to Linux tools.</p>
-        <p>Retail work has also given me experience helping customers, working with a team, and training new staff.</p>
-      </article>
-      <article class="about-modal-column">
-        <h3>Skills and tools</h3>
-        <p>Languages and tools I’ve used in projects and coursework:</p>
-        <div class="about-modal-skills" aria-label="Technical skills">
-          <span class="tag">Java</span>
-          <span class="tag">Python</span>
-          <span class="tag">Processing</span>
-          <span class="tag">Git &amp; GitHub</span>
-          <span class="tag">Linux</span>
-          <span class="tag">AWS</span>
-          <span class="tag">SolidWorks CAD</span>
-        </div>
-      </article>
+      <div class="about-modal-content">
+        <section>
+          <h3>About me</h3>
+          <p>I’m 19 and in my first year of studying Immersive Software Engineering at the University of Limerick. I started programming with Scratch when I was seven, then began learning Java six years ago.</p>
+          <p>I’m from East Galway and have lived there for pretty much my whole life. I’m currently living in Limerick City for college, but still find time to return home most weekends.</p>
+          <p>Outside of programming, I enjoy photography, gaming and music. Retail work has also given me experience helping customers, working with a team and training new staff.</p>
+        </section>
+        <section class="about-modal-skills-section">
+          <h3>Skills and tools</h3>
+          <div class="about-modal-skills" aria-label="Technical skills">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">Processing</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Linux</span>
+            <span class="tag">AWS</span>
+            <span class="tag">SolidWorks CAD</span>
+          </div>
+        </section>
+      </div>
     </div>
   </section>
 
